@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# SvelteKit / Vite build output
+.svelte-kit/
+build/
+.output/
+.vercel/
+.netlify/
+.wrangler/
+vite.config.*.timestamp-*
+
+# Dev databases (contain user data — recreate via Prisma migrations)
+*.db
+*.db-journal
+*.sqlite
+
+# Generated Prisma client (recreate via `prisma generate`)
+generated/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code local settings
+.claude/settings.local.json

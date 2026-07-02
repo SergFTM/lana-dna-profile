@@ -1,0 +1,239 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// ═══════════════════════════════════════
+// LANA DNA PROFILE — Database Schema
+// ═══════════════════════════════════════
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  passwordHash  String
+  name          String
+  avatarUrl     String?
+  role          String   @default("USER") // USER | EXPERT | ADMIN
+  locale        String   @default("ru")   // ru | en
+  theme         String   @default("light") // light | dark
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  geneticProfile  GeneticProfile?
+  familyMembers   FamilyMember[]
+  bookings        Booking[]
+  quizResults     QuizResult[]
+  chatMessages    ChatMessage[]
+  nutritionPlan   NutritionPlan?
+  orders          Order[]
+  reports         Report[]
+  recommendations Recommendation[]
+  consents        Consent[]
+  expertProfile   Expert?
+}
+
+model GeneticProfile {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  kitId       String   @unique
+  kitStatus   String   @default("ORDERED") // ORDERED | RECEIVED | IN_LAB | RESULTS_READY
+  genotypes   String   @default("{}") // JSON: { VDR, CYP1A2, MTHFR, ... }
+  scores      String   @default("{}") // JSON: { vitamins, metabolism, neuro, immunity, antiaging, detox }
+  alerts      String   @default("[]") // JSON: intolerances array
+  dailyTip    String?
+  rawDataUrl  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  familyMember  FamilyMember[]
+}
+
+model FamilyMember {
+  id               String   @id @default(cuid())
+  ownerId          String
+  name             String
+  relationship     String
+  birthDate        DateTime?
+  avatarUrl        String?
+  profileType      String   @default("ADULT") // ADULT | CHILD | SENIOR
+  geneticProfileId String?
+  createdAt        DateTime @default(now())
+
+  owner          User             @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  geneticProfile GeneticProfile?  @relation(fields: [geneticProfileId], references: [id])
+}
+
+model Expert {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  name         String
+  specialties  String   @default("[]") // JSON array
+  diploma      String?
+  photoUrl     String?
+  rating       Float    @default(5.0)
+  availability String   @default("[]") // JSON: days array
+  createdAt    DateTime @default(now())
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookings Booking[]
+}
+
+model Booking {
+  id         String   @id @default(cuid())
+  userId     String
+  expertId   String
+  date       DateTime
+  timeSlot   String
+  duration   Int      @default(30)
+  status     String   @default("PENDING") // PENDING | CONFIRMED | COMPLETED | CANCELLED
+  specialty  String
+  notes      String?
+  createdAt  DateTime @default(now())
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expert       Expert        @relation(fields: [expertId], references: [id])
+  consultation Consultation?
+}
+
+model Consultation {
+  id              String   @id @default(cuid())
+  bookingId       String   @unique
+  preBrief        String   @default("[]") // JSON: AI chat history
+  videoSessionId  String?
+  protocolSummary String?
+  recommendations String   @default("[]") // JSON array
+  nextSteps       String?
+  pdfUrl          String?
+  createdAt       DateTime @default(now())
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+}
+
+model Order {
+  id              String   @id @default(cuid())
+  userId          String
+  packageType     String   // BASIC | ADVANCED | FAMILY
+  price           Float
+  paymentStatus   String   @default("PENDING") // PENDING | PAID | REFUNDED
+  shippingStatus  String   @default("PROCESSING") // PROCESSING | SHIPPED | DELIVERED
+  createdAt       DateTime @default(now())
+
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kit             Kit?
+}
+
+model Kit {
+  id               String   @id @default(cuid())
+  orderId          String   @unique
+  kitCode          String   @unique
+  activationStatus String   @default("INACTIVE") // INACTIVE | ACTIVATED
+  sampleStatus     String   @default("NOT_COLLECTED") // NOT_COLLECTED | COLLECTED | SHIPPED | IN_LAB | ANALYZED
+  createdAt        DateTime @default(now())
+
+  order        Order              @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  statusEvents SampleStatusEvent[]
+}
+
+model SampleStatusEvent {
+  id          String   @id @default(cuid())
+  kitId       String
+  status      String
+  title       String
+  description String?
+  createdAt   DateTime @default(now())
+
+  kit Kit @relation(fields: [kitId], references: [id], onDelete: Cascade)
+}
+
+model Report {
+  id           String   @id @default(cuid())
+  userId       String
+  kitId        String?
+  reportStatus String   @default("PENDING") // PENDING | READY | ARCHIVED
+  pdfUrl       String?
+  summaryJson  String   @default("{}") // JSON
+  createdAt    DateTime @default(now())
+
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recommendations Recommendation[]
+}
+
+model Recommendation {
+  id       String @id @default(cuid())
+  userId   String
+  reportId String
+  category String // nutrition | recovery | lifestyle | specialist
+  title    String
+  text     String
+  priority Int    @default(0)
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  report Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
+}
+
+model Consent {
+  id         String   @id @default(cuid())
+  userId     String
+  type       String   // data_processing | marketing | research
+  accepted   Boolean  @default(false)
+  acceptedAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model QuizResult {
+  id             String   @id @default(cuid())
+  userId         String?
+  answers        String   @default("{}") // JSON
+  resultCategory String?
+  createdAt      DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  userId    String
+  sessionId String
+  sender    String   // USER | AI | CURATOR
+  content   String
+  metadata  String   @default("{}") // JSON: risk alerts, citations
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model NutritionPlan {
+  id                 String   @id @default(cuid())
+  userId             String   @unique
+  fuelType           String   @default("{}") // JSON: fat/carb/protein ratio
+  intolerances       String   @default("[]") // JSON
+  mealPlan           String   @default("{}") // JSON: weekly
+  shoppingList       String   @default("[]") // JSON
+  supplementProtocol String   @default("[]") // JSON
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model RagDocument {
+  id       String @id @default(cuid())
+  source   String
+  content  String
+  section  String
+  keywords String @default("[]") // JSON array
+}
+
+model AdminMetric {
+  id         String   @id @default(cuid())
+  metricType String
+  value      Float
+  period     String
+  createdAt  DateTime @default(now())
+}

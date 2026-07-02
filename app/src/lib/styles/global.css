@@ -1,0 +1,264 @@
+/* ═══════════════════════════════════════════════
+   LANA DNA — Global Styles
+   ═══════════════════════════════════════════════ */
+
+@import './variables.css';
+
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	scroll-behavior: smooth;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+body {
+	font-family: var(--font-body);
+	font-size: var(--text-body);
+	line-height: 1.6;
+	color: var(--text-primary);
+	background-color: var(--bg-primary);
+	transition: background-color var(--transition-base), color var(--transition-base);
+	overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--font-heading);
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--text-primary);
+}
+
+h1 { font-size: var(--text-h1); }
+h2 { font-size: var(--text-h2); }
+h3 { font-size: var(--text-h3); }
+
+a {
+	color: var(--tiffany);
+	text-decoration: none;
+	transition: color var(--transition-fast);
+}
+
+a:hover {
+	color: var(--tiffany-dark);
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+button {
+	cursor: pointer;
+	font-family: var(--font-body);
+	border: none;
+	background: none;
+}
+
+input, textarea, select {
+	font-family: var(--font-body);
+	font-size: var(--text-body);
+}
+
+/* ── Utility ── */
+.container {
+	width: 100%;
+	max-width: var(--max-width);
+	margin: 0 auto;
+	padding: 0 var(--space-lg);
+}
+
+.section {
+	padding: var(--space-section) 0;
+}
+
+/* ── Glass card ── */
+.glass-card {
+	background: var(--glass-bg);
+	backdrop-filter: var(--glass-blur);
+	-webkit-backdrop-filter: var(--glass-blur);
+	border: 1px solid var(--glass-border);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-md);
+	transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.glass-card:hover {
+	transform: translateY(-4px);
+	box-shadow: var(--shadow-lg);
+}
+
+/* ── Gradient text ── */
+.gradient-text {
+	background: linear-gradient(135deg, var(--tiffany), var(--accent-indigo));
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+/* ── Buttons ── */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-sm);
+	padding: 0.75rem 1.75rem;
+	font-size: var(--text-body);
+	font-weight: 600;
+	border-radius: var(--radius-md);
+	transition: all var(--transition-base);
+	white-space: nowrap;
+}
+
+.btn-primary {
+	background: var(--tiffany);
+	color: var(--white);
+	box-shadow: 0 4px 14px rgba(10, 186, 181, 0.3);
+}
+
+.btn-primary:hover {
+	background: var(--tiffany-dark);
+	box-shadow: 0 6px 20px rgba(10, 186, 181, 0.4);
+	transform: translateY(-2px);
+}
+
+.btn-secondary {
+	background: transparent;
+	color: var(--tiffany);
+	border: 2px solid var(--tiffany);
+}
+
+.btn-secondary:hover {
+	background: var(--tiffany-light);
+	transform: translateY(-2px);
+}
+
+.btn-ghost {
+	background: transparent;
+	color: var(--text-secondary);
+}
+
+.btn-ghost:hover {
+	color: var(--tiffany);
+	background: var(--tiffany-glow);
+}
+
+.btn-lg {
+	padding: 1rem 2.5rem;
+	font-size: 1.125rem;
+	border-radius: var(--radius-lg);
+}
+
+/* ── Badge ── */
+.badge {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-xs);
+	padding: 0.25rem 0.75rem;
+	font-size: var(--text-xs);
+	font-weight: 600;
+	border-radius: 100px;
+	background: var(--tiffany-light);
+	color: var(--tiffany-dark);
+}
+
+.badge-coral {
+	background: rgba(255, 107, 107, 0.15);
+	color: var(--accent-coral);
+}
+
+.badge-gold {
+	background: rgba(255, 217, 61, 0.15);
+	color: #b8960f;
+}
+
+.badge-green {
+	background: rgba(0, 184, 148, 0.15);
+	color: var(--accent-green);
+}
+
+/* ── Input ── */
+.input {
+	width: 100%;
+	padding: 0.75rem 1rem;
+	border: 2px solid var(--border-color);
+	border-radius: var(--radius-md);
+	background: var(--bg-card);
+	color: var(--text-primary);
+	font-size: var(--text-body);
+	transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.input:focus {
+	outline: none;
+	border-color: var(--tiffany);
+	box-shadow: 0 0 0 3px var(--tiffany-glow);
+}
+
+.input::placeholder {
+	color: var(--text-muted);
+}
+
+/* ── Shimmer skeleton ── */
+.skeleton {
+	background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-200) 50%, var(--gray-100) 75%);
+	background-size: 200% 100%;
+	animation: shimmer 1.5s infinite;
+	border-radius: var(--radius-sm);
+}
+
+@keyframes shimmer {
+	0% { background-position: 200% 0; }
+	100% { background-position: -200% 0; }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+	width: 6px;
+}
+
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--gray-300);
+	border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--gray-500);
+}
+
+/* ── Selection ── */
+::selection {
+	background: var(--tiffany-glow-strong);
+	color: var(--text-primary);
+}
+
+/* ── View Transitions ── */
+@keyframes fade-in {
+	from { opacity: 0; transform: translateY(8px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-out {
+	from { opacity: 1; transform: translateY(0); }
+	to { opacity: 0; transform: translateY(-4px); }
+}
+
+::view-transition-old(root) {
+	animation: fade-out 0.15s ease-in forwards;
+}
+
+::view-transition-new(root) {
+	animation: fade-in 0.2s ease-out forwards;
+}

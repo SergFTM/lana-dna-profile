@@ -1,0 +1,711 @@
+Тогда даю **готовое ТЗ для дизайнера и разработчика** в рабочем виде.
+
+# ТЗ: DNA Profile Platform
+
+## 1. Цель проекта
+
+Создать сайт и цифровую платформу для сервиса ДНК-профиля, где пользователь:
+
+* понимает ценность продукта с первого экрана
+* проходит путь от выбора набора до заказа
+* активирует набор
+* отслеживает статус образца
+* получает результаты в личном кабинете
+* видит практические рекомендации
+* может записаться на консультацию
+* контролирует приватность и данные
+
+---
+
+## 2. Главная продуктовая идея
+
+Это не просто сайт продажи теста.
+Это **платформа персональной биологии**, где ДНК-анализ становится основой для персональных решений по питанию, восстановлению, профилактике и образу жизни.
+
+---
+
+# 3. ТЗ для дизайнера
+
+## 3.1. Общий визуальный стиль
+
+Нужно ощущение:
+
+* science premium
+* clean medical wellness
+* digital health platform
+* доверие, ясность, современность
+* без визуального шума
+* без “дешёвой лабораторной эстетики”
+
+## 3.2. Визуальные ассоциации
+
+Нужно избегать:
+
+* перегруженных медицинских клипартов
+* агрессивных sci-fi визуалов
+* слишком холодного hospital style
+
+Нужно использовать:
+
+* светлый premium UI
+* мягкие scientific gradients
+* чистые карточки
+* понятные статусные элементы
+* современные иконки
+* акцент на интерфейс, а не на декор
+
+## 3.3. Основные визуальные сущности
+
+Нужно разработать:
+
+* hero section
+* карточки модулей
+* steps timeline
+* package cards
+* FAQ accordion
+* privacy blocks
+* dashboard cards
+* status tracker
+* result modules
+* consultation card
+* family profiles card
+* empty states
+* success screens
+
+## 3.4. Дизайн система
+
+Нужно предусмотреть:
+
+* typography scale
+* grid
+* spacing system
+* button system
+* inputs
+* select / radio / checkbox
+* tabs
+* cards
+* badges
+* status colors
+* alerts
+* stepper
+* timeline
+* modal windows
+* toast notifications
+
+## 3.5. Ключевые экраны для дизайна
+
+Приоритет 1:
+
+* Главная
+* Как это работает
+* Продукты
+* FAQ
+* Privacy
+* Quiz
+* Checkout
+* Dashboard
+* Status Tracking
+* Results Summary
+
+Приоритет 2:
+
+* Для специалистов
+* Для семьи
+* Рекомендации
+* Консультации
+* Documents / Privacy Center
+
+---
+
+# 4. ТЗ для разработчика
+
+## 4.1. Тип платформы
+
+Нужно сделать:
+
+* маркетинговый сайт
+* личный кабинет
+* базовую админ-панель для операций
+
+## 4.2. Основные зоны системы
+
+### Public
+
+* landing pages
+* quiz
+* products
+* faq
+* privacy
+
+### Conversion
+
+* package selection
+* checkout
+* thank you page
+* kit activation
+* collection guide
+
+### Private
+
+* dashboard
+* status tracking
+* results
+* recommendations
+* consultations
+* documents
+* settings / privacy
+
+### Admin
+
+* orders
+* kits
+* users
+* statuses
+* reports
+* consultations
+
+---
+
+# 5. Sitemap для разработки
+
+## Public routes
+
+* /
+* /how-it-works
+* /science
+* /products
+* /for-specialists
+* /for-family
+* /faq
+* /privacy
+* /contacts
+* /blog
+
+## Conversion routes
+
+* /quiz
+* /quiz/result
+* /checkout
+* /thank-you
+* /activate-kit
+* /collection-guide
+
+## Account routes
+
+* /dashboard
+* /status
+* /results
+* /recommendations
+* /consultations
+* /family
+* /documents
+* /settings
+* /support
+
+## Admin routes
+
+* /admin/orders
+* /admin/kits
+* /admin/users
+* /admin/statuses
+* /admin/reports
+* /admin/consultations
+
+---
+
+# 6. Структура страниц по блокам
+
+## 6.1. Главная
+
+### Блоки:
+
+1. Hero
+2. Почему это важно
+3. Что входит в профиль
+4. Как это работает
+5. Научный подход
+6. Пример результатов
+7. Приватность
+8. FAQ preview
+9. Final CTA
+
+### Компоненты:
+
+* CTA buttons
+* feature cards
+* 4-step section
+* result preview cards
+* trust section
+
+---
+
+## 6.2. How it works
+
+### Блоки:
+
+1. First screen
+2. Step by step flow
+3. Personal account tracking
+4. Expected timeline
+5. FAQ mini block
+6. CTA
+
+### Компоненты:
+
+* vertical / horizontal steps
+* status line
+* support card
+
+---
+
+## 6.3. Products
+
+### Блоки:
+
+1. Header
+2. Package comparison
+3. Detailed package cards
+4. Add-ons
+5. CTA
+
+### Компоненты:
+
+* package cards
+* compare table
+* badges
+* CTA buttons
+
+---
+
+## 6.4. Quiz
+
+### Блоки:
+
+1. Intro
+2. Question flow
+3. Recommendation
+4. Result explanation
+5. CTA to checkout
+
+### Компоненты:
+
+* progress bar
+* radio cards
+* summary card
+* CTA
+
+---
+
+## 6.5. Checkout
+
+### Блоки:
+
+1. Selected package
+2. What’s included
+3. Personal details
+4. Delivery details
+5. Payment
+6. Confirmation
+
+### Компоненты:
+
+* order summary
+* form inputs
+* payment block
+* success state
+
+---
+
+## 6.6. Dashboard
+
+### Блоки:
+
+1. Welcome / current stage
+2. Status card
+3. Insights preview
+4. Recommendations preview
+5. Consultation block
+6. Documents
+7. Support
+
+### Компоненты:
+
+* dashboard cards
+* progress widget
+* notifications
+* action buttons
+
+---
+
+## 6.7. Status page
+
+### Блоки:
+
+1. Current status
+2. Full timeline
+3. What happens next
+4. Support if needed
+
+### Статусы:
+
+* Order placed
+* Kit shipped
+* Delivered
+* Activated
+* Sample collected
+* Sent to lab
+* Received by lab
+* In analysis
+* Interpretation
+* Results ready
+
+### Компоненты:
+
+* timeline
+* chips
+* event log
+* help card
+
+---
+
+## 6.8. Results
+
+### Блоки:
+
+1. Executive summary
+2. Key insights
+3. Module navigation
+4. Recommendations preview
+5. PDF export
+6. Consultation CTA
+
+### Компоненты:
+
+* summary cards
+* score / status cards
+* tabs
+* downloadable report button
+
+---
+
+## 6.9. Recommendations
+
+### Блоки:
+
+1. Intro
+2. Nutrition
+3. Recovery
+4. Lifestyle
+5. Discussion with specialist
+6. Action plan
+
+### Компоненты:
+
+* checklist cards
+* grouped advice cards
+* short action plan cards
+
+---
+
+## 6.10. Privacy center
+
+### Блоки:
+
+1. Data overview
+2. Consents
+3. Access management
+4. Action log
+5. Export
+6. Delete request
+
+### Компоненты:
+
+* toggles
+* history list
+* warning modals
+* confirm actions
+
+---
+
+# 7. Контентные сущности для базы
+
+Разработчику важно сразу заложить сущности.
+
+## Основные сущности
+
+### User
+
+* id
+* name
+* email
+* phone
+* password hash / auth provider
+* role
+* createdAt
+
+### Order
+
+* id
+* userId
+* packageType
+* price
+* paymentStatus
+* shippingStatus
+* createdAt
+
+### Kit
+
+* id
+* orderId
+* kitCode
+* qrCode
+* activationStatus
+* sampleStatus
+* createdAt
+
+### SampleStatusEvent
+
+* id
+* kitId
+* status
+* title
+* description
+* createdAt
+
+### Report
+
+* id
+* userId
+* kitId
+* reportStatus
+* pdfUrl
+* summaryJson
+* createdAt
+
+### Recommendation
+
+* id
+* userId
+* reportId
+* category
+* title
+* text
+* priority
+
+### Consultation
+
+* id
+* userId
+* reportId
+* expertId
+* date
+* status
+* notes
+
+### Consent
+
+* id
+* userId
+* type
+* accepted
+* acceptedAt
+
+### FamilyProfile
+
+* id
+* ownerUserId
+* memberName
+* relation
+* birthDate
+* linkedKitId
+
+### SupportRequest
+
+* id
+* userId
+* topic
+* message
+* status
+
+---
+
+# 8. Логика пользовательских сценариев
+
+## Сценарий 1. Новый пользователь
+
+1. Заходит на главную
+2. Читает продукт
+3. Проходит квиз
+4. Получает рекомендованный пакет
+5. Оформляет заказ
+6. Попадает на thank you page
+7. Создает аккаунт или логинится
+
+## Сценарий 2. Пользователь с набором
+
+1. Получает набор
+2. Заходит в аккаунт
+3. Активирует kit code
+4. Открывает collection guide
+5. Подтверждает сбор
+6. Отслеживает статусы
+
+## Сценарий 3. Пользователь с готовым результатом
+
+1. Получает уведомление
+2. Заходит в results
+3. Видит summary
+4. Переходит в modules
+5. Открывает recommendations
+6. Записывается на консультацию
+
+## Сценарий 4. Пользователь управляет данными
+
+1. Заходит в settings/privacy
+2. Смотрит consents
+3. Экспортирует документы
+4. Отправляет delete request
+
+---
+
+# 9. MVP: что делать в первой версии
+
+## Входит в MVP
+
+* Главная
+* How it works
+* Products
+* FAQ
+* Privacy
+* Quiz
+* Checkout
+* Registration / login
+* Dashboard
+* Kit activation
+* Collection guide
+* Status tracking
+* Results summary
+* Basic recommendations
+* Documents
+* Basic admin panel
+
+## Необязательно в первой версии
+
+* Сложные семейные сценарии
+* AI чат
+* Полная партнерская зона для врачей
+* Сложная автоматизация лаборатории
+* Продвинутые подписки
+* Мобильное приложение
+
+---
+
+# 10. Приоритеты разработки
+
+## Sprint 1
+
+* дизайн система
+* public pages
+* quiz
+* checkout
+
+## Sprint 2
+
+* auth
+* dashboard
+* activate kit
+* collection guide
+* status page
+
+## Sprint 3
+
+* results summary
+* recommendations
+* documents
+* privacy center basic
+
+## Sprint 4
+
+* admin panel
+* order management
+* kit management
+* status events
+
+---
+
+# 11. UI компоненты, которые нужно спроектировать один раз и переиспользовать
+
+* Header
+* Footer
+* Hero
+* Feature card
+* Step card
+* Package card
+* Status badge
+* Timeline item
+* Insight card
+* Recommendation card
+* Consultation card
+* Consent card
+* Document card
+* FAQ item
+* Notification banner
+* Empty state
+* Success state
+* Error state
+* Modal confirm
+* Support widget
+
+---
+
+# 12. Tone of voice для копирайта и интерфейса
+
+Нужен стиль:
+
+* умный
+* спокойный
+* научный
+* понятный
+* без крикливого маркетинга
+* без ложных обещаний
+* без псевдонауки
+
+Формула:
+**научная ясность + человеческий язык + ощущение премиального доверия**
+
+---
+
+# 13. Что особенно важно учесть в продукте
+
+## 1. Не перегружать человека на первом экране
+
+Сначала ценность, потом детали.
+
+## 2. Не делать ЛК архивом PDF
+
+ЛК должен быть активной системой сопровождения.
+
+## 3. Статусы обязаны быть понятными
+
+Пользователь должен всегда понимать, где находится его набор и что происходит дальше.
+
+## 4. Приватность должна быть видимой
+
+Не прятать это в футер и юридические документы.
+
+## 5. Результат должен вести к действию
+
+Не просто “вот данные”, а “вот следующий шаг”.
+
+---
+
+# 14. Передача в работу
+
+Это ТЗ можно передавать:
+
+* дизайнеру как основу UX/UI
+* разработчику как карту маршрутов, сущностей и модулей
+* продакту как основу roadmap
+* копирайтеру как базу tone of voice
+* маркетологу как каркас воронки
+
